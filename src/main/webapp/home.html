@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grace Women Salon - Booking</title>
+   <link rel="stylesheet" href="style.css"/>
+  <style>
+    
+    .booking-form {
+      background-color: #fff;
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top:115px;
+      position: relative;
+      z-index: 10;
+
+    }
+    .booking-form h2 {
+      text-align: center;
+      color: #c48b9f;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background-color: #c48b9f;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #a76b81;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner"></div>
+
+    <div class="banner_content">
+       <div class="nav_banner" >
+            <ul class="nav_menu" >
+               <div class="logo">
+                     <span class="symbol">✂</span>
+                     <span class="simple">SIMPLE</span>
+                     <span class="grace">GRACE SALON</span>
+              </div>
+
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="services.html">SERVICES</a></li>
+                <li><a href="gallery.html">GALLERY</a></li>
+                <li><a href="blogs.html">BLOGS</a></li>
+                <li><a href="testimonials.html">TESTIMONIALS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+        <h1>Make An Appointment</h1>
+    </div>
+
+  <div class="booking-form">
+    <h2>Book an Appointment</h2>
+    <p> Ready for a fresh new look? Book your appointment today and let our expert stylists pamper you with personalized hair, beauty, and spa treatments. 
+        We’re here to help you look and feel your best. Simply fill out the form and we’ll confirm your booking shortly!</p>
+    <form action="register" method="get">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email">
+      </div>
+
+      <div class="form-group">
+        <label for="date">Preferred Date *</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="time">Preferred Time *</label>
+        <input type="time" id="time" name="time" required>
+      </div>
+
+      <div class="form-group">
+        <label for="service">Select Service *</label>
+        <select id="service" name="service" required>
+          <option value="">-- Choose a Service --</option>
+          <option>Haircut</option>
+          <option>Hair Color</option>
+          <option>Facial</option>
+          <option>Makeup</option>
+          <option>Manicure / Pedicure</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Additional Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Let us know if you have any specific requests..."></textarea>
+      </div>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+  </div>
+<script> 
+   
+   
+   
+</script>
+</body>
+
+<footer>
+  <div class="footer">
+    <div class="footer-column">
+      <h3><span style="color: #ee6699;">✂</span>Simple Grace</h3>
+      <p>Need a fresh haircut or beauty service?
+        Easily book your salon appointment here.
+        Choose your preferred time and service.
+        Our team will confirm your booking shortly.
+        Appointments help us serve you better.
+        Avoid wait times and get personalized attention.
+        Simply fill in your details and message.
+        We value your time and satisfaction.
+        Your spot will be reserved just for you.
+        Let’s make your next salon visit smooth and stress-free.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Quick links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="blogs.html">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Opening Hours</h3>
+      <p>Monday - Friday: 08:00AM ---- 10:00PM</p>
+      <p>Saturday: 08:00AM ---- 5PM:00</p>
+      <p>Sunday: Closed</p>
+    </div>
+    <div class="footer-column">
+      <h3>Get in Touch</h3>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Lorem Ipsum, 32 sit Atlanta</p>
+      <p><i class="fas fa-envelope"></i> gracesalon.booking@gmail.com</p>
+      <p><i class="fas fa-phone"></i> 770-123-4567</p>
+      <div class="social-iconsf">
+        <a href="https://Facebook.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook"></a>
+        <a href="https://Twitter.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter"></a>
+        <a href="https://LinkedIn.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733561.png" alt="LinkedIn"></a>
+        <a href="https://Instagram.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733558.png" alt="Instagram"></a>
+      </div>
+    </div>
+  </div>
+     <p style="margin-left:550px">Copyright &copy; 2025 Simple Grace Salon. All rights reserved</p>
+</footer>
+
+</html>

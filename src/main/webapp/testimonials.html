@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Testimonials</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="banner"></div>
+
+    <div class="banner_content">
+       <div class="nav_banner" >
+            <ul class="nav_menu" >
+               <div class="logo">
+                     <span class="symbol">✂</span>
+                     <span class="simple">SIMPLE</span>
+                     <span class="grace">GRACE SALON</span>
+              </div>
+
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="services.html">SERVICES</a></li>
+                <li><a href="gallery.html">GALLERY</a></li>
+                <li><a href="blogs.html">BLOGS</a></li>
+                <li><a href="testimonials.html">TESTIMONIALS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+        <h1>Services</h1>
+    </div>
+
+<div id="testimonial-container" class="testimonials"></div>
+
+<div class="testimonial-nav" id="testimonial-nav"></div>
+
+<script>
+  const testimonials = [
+    {
+      img: " img/client1.jpg",
+      name: "Jerry Adam",
+      text: "The team at Salon Simple Grace is amazing! From their personalities to their level of service, they have become my go to place for hair style! Their use of the Eufora line of styling products have given me a great set of options to keep my hair looking great. Anya Forger has been my stylist there for over a year and has provided a great experience that cannot be matched! She has given great styling tips and shown me products that have improved my hair health. You Rock! Thank you Simple Grace Salon!"
+    },
+    {
+      img: "img/client2.jpg",
+      name: "Adaline Scott",
+      text: "5-star service & haircut! Jill Cortez was very informative on the best way to care for my hair, including product recommendations for my specific concerns. She took her time on my thick, long hair. They also use all high-quality products and she seriously gave me one of my best haircuts I’ve ever had, doing exactly what I had asked for. Everyone was so friendly and ready to help. I’m so happy & relieved to have finally found my new hair salon."
+    },
+    {
+      img: "img/client3.jpg",
+      name: "Rubyy Vincent",
+      text: "Anya Forger has been my stylist several years now, and I’m hers for life! I have really thick hair and after home coloring my hair for several years, it was damaged and course. Anya brought back the health and silkiness that my hair once was! She is a pro at cutting thick hair as well! So between the great color and expert cut, I’m a happy lady!"
+    },
+    {
+      img: "img/client4.jpg",
+      name: "Smitty Roy",
+      text: "Finding someone who can do a great job on your haircut and can do it consistently year after year is pretty rare. That's what I found when someone recommended me to Simple Grace many years ago. And since she has opened her own salon, it's even better because now she can tailor the whole experience end-to-end. I can't recommend Salon Simple Grace enough! Not just because she is a great stylist, but because she is a wonderful person. Simple Grace and her staff go to great lengths to make sure you have an amazing salon experience."
+    },
+    {
+      img: "img/client5.jpg",
+      name: "Jayjay Pro",
+      text: "One of the best salon experiences I've ever had! From the dry consultation to the aroma therapy head massage, Simple Grace has a way of making you feel and look like a million bucks! She's truly one of the most unique hair stylists I've ever met. I recommend her to all my friends and family."
+    },
+    {
+      img: "img/client6.jpg",
+      name: "Nova tempor",
+      text: "I enjoy being a client at Salon Simple Grace, as Simple is attentive to my hair and image ideas and goals. Her salon is bright, cheerful, and the experience is fun. I recommend that you attend Salon Simple Grace and experience the first-class service for yourself!"
+    },
+    {
+      img: "img/client7.jpg",
+      name: "Raxie cogue",
+      text: "I've been with the Salon Grace Experience for over a year now. Consistent cuts and experience, pleasant conversation and questions about the results from the last appointment tell of the care and concern Simple Grace has for her clients. I completely recommend you give the 'Experience' a try."
+    },
+    {
+      img: "img/client8.jpg",
+      name: "sweetie peter",
+      text: "I've gotten my haircut by a Hair Expert for my entire life and had some initial reservations about going to a salon. Simple Grace's approach is refreshing and her suggestions have been well received. My initial skepticism is 100% gone and I'm getting the best haircuts I've ever had!"
+    },
+
+  ];
+
+  const perPage = 4;
+  let currentPage = 1;
+  const container = document.getElementById("testimonial-container");
+  const navContainer = document.getElementById("testimonial-nav");
+
+  function displayTestimonials(page) {
+    container.innerHTML = "";
+    const start = (page - 1) * perPage;
+    const selected = testimonials.slice(start, start + perPage);
+
+    selected.forEach(t => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${t.img}" alt="${t.name}" />
+        <div class="quote-icon">❝</div>
+        <div class="name">${t.name}</div>
+        <div class="text">${t.text}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function setupPagination() {
+    navContainer.innerHTML = "";
+    const pageCount = Math.ceil(testimonials.length / perPage);
+
+    const prevBtn = document.createElement("button");
+    prevBtn.textContent = "❮";
+    prevBtn.classList.add("nav-btn");
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        displayTestimonials(currentPage);
+        setupPagination();
+      }
+    });
+    navContainer.appendChild(prevBtn);
+
+    for (let i = 1; i <= pageCount; i++) {
+      const btn = document.createElement("button");
+      btn.textContent = i.toString().padStart(2, "0");
+      btn.classList.toggle("active", i === currentPage);
+      btn.addEventListener("click", () => {
+        currentPage = i;
+        displayTestimonials(currentPage);
+        setupPagination();
+      });
+      navContainer.appendChild(btn);
+    }
+
+    const nextBtn = document.createElement("button");
+    nextBtn.textContent = "❯";
+    nextBtn.classList.add("nav-btn");
+    nextBtn.disabled = currentPage === pageCount;
+    nextBtn.addEventListener("click", () => {
+      if (currentPage < pageCount) {
+        currentPage++;
+        displayTestimonials(currentPage);
+        setupPagination();
+      }
+    });
+    navContainer.appendChild(nextBtn);
+  }
+
+  // Initial load
+  displayTestimonials(currentPage);
+  setupPagination();
+</script>
+</body>
+
+      <footer>
+       
+        <div class="footer">
+          <div class="footer-column">
+            <h3><span style="color: #ee6699;">✂</span>Simple Grace</h3>
+            <p>Need a fresh haircut or beauty service?
+              Easily book your salon appointment here.
+              Choose your preferred time and service.
+              Our team will confirm your booking shortly.
+              Appointments help us serve you better.
+              Avoid wait times and get personalized attention.
+              Simply fill in your details and message.
+              We value your time and satisfaction.
+              Your spot will be reserved just for you.
+              Let’s make your next salon visit smooth and stress-free.</p>
+          </div>
+          <div class="footer-column">
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="testimonials.html">Testimonials</a></li>
+              <li><a href="blogs.html">Blog</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Opening Hours</h3>
+            <p>Monday - Friday: 08:00AM ---- 10:00PM</p>
+            <p>Saturday: 08:00AM ---- 5PM:00</p>
+            <p>Sunday: Closed</p>
+          </div>
+          <div class="footer-column">
+            <h3>Get in Touch</h3>
+            <p><i class="fas fa-map-marker-alt"></i>Near Chhoriya Market, Simple Grace Salon, Raver,Maharashtra 425508.</p>
+            <p><i class="fas fa-envelope"></i> gracesalon.booking@gmail.com</p>
+            <p><i class="fas fa-phone"></i> 770-123-4567</p>
+            <div class="social-iconsf">
+              <a href="https://Facebook.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook"></a>
+              <a href="https://Twitter.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter"></a>
+              <a href="https://LinkedIn.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733561.png" alt="LinkedIn"></a>
+              <a href="https://Instagram.com"><img src="https://cdn-icons-png.flaticon.com/24/733/733558.png" alt="Instagram"></a>
+            </div>
+          </div>
+        </div>
+           <p style="margin-left:550px">Copyright &copy; 2025 Simple Grace Salon. All rights reserved</p>
+      </footer>
+</html>
